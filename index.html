@@ -1,0 +1,1198 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#0b0e13" />
+    <title>KREASIA — Galeri Karya Kreatif Indonesia</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #0b0e13;
+        --panel: #131923;
+        --panel2: #192230;
+        --line: #293444;
+        --text: #f3f5f8;
+        --muted: #9aa6b6;
+        --lime: #c2f879;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 90px;
+      }
+      body {
+        background: var(--bg);
+        color: var(--text);
+        font-family:
+          Inter,
+          system-ui,
+          -apple-system,
+          "Segoe UI",
+          sans-serif;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      .muted {
+        color: var(--muted) !important;
+      }
+      .navbar {
+        background: #0b0e13ed;
+        backdrop-filter: blur(14px);
+        border-bottom: 1px solid #ffffff14;
+      }
+      .navbar-brand {
+        font-weight: 900;
+        letter-spacing: 0.12em;
+      }
+      .brandmark {
+        display: inline-grid;
+        place-items: center;
+        width: 31px;
+        height: 31px;
+        border-radius: 10px;
+        background: var(--lime);
+        color: #10150a;
+        margin-right: 8px;
+      }
+      .nav-link {
+        color: #bdc6d2 !important;
+      }
+      .nav-link:hover {
+        color: var(--lime) !important;
+      }
+      .form-control,
+      .form-select {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        color: var(--text);
+        border-radius: 11px;
+        padding: 0.72rem 0.85rem;
+      }
+      .form-control::placeholder {
+        color: #7f8b9d;
+      }
+      .form-control:focus,
+      .form-select:focus {
+        background: var(--panel);
+        color: var(--text);
+        border-color: var(--lime);
+        box-shadow: 0 0 0 0.2rem #c2f87920;
+      }
+      .form-select option {
+        background: var(--panel);
+      }
+      .btn-lime {
+        background: var(--lime);
+        color: #11170b;
+        border: 1px solid var(--lime);
+        font-weight: 750;
+        border-radius: 11px;
+        padding: 0.68rem 1rem;
+      }
+      .btn-lime:hover {
+        background: #d8ffa7;
+        color: #11170b;
+      }
+      .btn-soft {
+        border: 1px solid var(--line);
+        color: var(--text);
+        border-radius: 11px;
+        padding: 0.65rem 0.95rem;
+      }
+      .btn-soft:hover {
+        border-color: var(--lime);
+        color: var(--lime);
+      }
+      .search-wrap {
+        position: relative;
+      }
+      .search-wrap i {
+        position: absolute;
+        left: 13px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: var(--muted);
+      }
+      .search-wrap input {
+        padding-left: 39px;
+        min-width: 210px;
+      }
+      .hero {
+        padding: 7.4rem 0 4rem;
+        position: relative;
+        overflow: hidden;
+      }
+      .hero:after {
+        content: "";
+        position: absolute;
+        right: -120px;
+        top: -250px;
+        width: 570px;
+        height: 570px;
+        border-radius: 50%;
+        background: radial-gradient(circle, #c2f87918, transparent 68%);
+        pointer-events: none;
+      }
+      .eyebrow {
+        font-size: 0.74rem;
+        letter-spacing: 0.17em;
+        text-transform: uppercase;
+        color: var(--lime);
+        font-weight: 800;
+      }
+      .hero h1 {
+        font-size: clamp(2.7rem, 6vw, 5rem);
+        line-height: 1.02;
+        letter-spacing: -0.055em;
+        font-weight: 900;
+        max-width: 850px;
+      }
+      .hero h1 span {
+        color: var(--lime);
+      }
+      .hero p {
+        max-width: 650px;
+        color: var(--muted);
+        line-height: 1.8;
+      }
+      .section {
+        padding: 4rem 0;
+      }
+      .section-title {
+        font-size: clamp(1.7rem, 3vw, 2.3rem);
+        font-weight: 850;
+        letter-spacing: -0.04em;
+      }
+      .filter-btn,
+      .tag {
+        border: 1px solid var(--line);
+        background: var(--panel);
+        color: #c5ceda;
+        border-radius: 50px;
+        padding: 0.52rem 0.9rem;
+        font-size: 0.85rem;
+        cursor: pointer;
+        transition: all 0.2s ease;
+      }
+      .filter-btn.active,
+      .filter-btn:hover,
+      .tag:hover {
+        background: var(--lime);
+        border-color: var(--lime);
+        color: #10150a;
+      }
+      .tag {
+        font-size: 0.78rem;
+        padding: 0.38rem 0.72rem;
+        color: var(--muted);
+      }
+      .art-card {
+        height: 100%;
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 17px;
+        overflow: hidden;
+        cursor: pointer;
+        transition: 0.22s;
+      }
+      .art-card:hover {
+        transform: translateY(-5px);
+        border-color: #647c49;
+      }
+      .art-photo {
+        height: 230px;
+        position: relative;
+        overflow: hidden;
+      }
+      .art-photo img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.4s;
+      }
+      .art-card:hover .art-photo img {
+        transform: scale(1.045);
+      }
+      .category-chip {
+        position: absolute;
+        left: 13px;
+        top: 13px;
+        background: #0b0e13dc;
+        border: 1px solid #ffffff25;
+        border-radius: 50px;
+        padding: 0.3rem 0.65rem;
+        font-size: 0.72rem;
+      }
+      .art-body {
+        padding: 1rem;
+      }
+      .art-title {
+        font-size: 1rem;
+        font-weight: 760;
+      }
+      .avatar {
+        width: 37px;
+        height: 37px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 1px solid var(--line);
+        background: var(--panel2);
+      }
+      .creator-link {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        border: 0;
+        background: none;
+        color: inherit;
+        text-align: left;
+        padding: 0;
+      }
+      .creator-name {
+        font-size: 0.8rem;
+        font-weight: 700;
+      }
+      .creator-role {
+        font-size: 0.7rem;
+        color: var(--muted);
+      }
+      .meta {
+        font-size: 0.76rem;
+        color: var(--muted);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .icon-btn {
+        background: none;
+        border: 0;
+        color: var(--muted);
+        padding: 2px;
+      }
+      .icon-btn:hover,
+      .icon-btn.active {
+        color: var(--lime);
+      }
+      .creator-card {
+        height: 100%;
+        padding: 1.2rem;
+        border: 1px solid var(--line);
+        border-radius: 17px;
+        background: var(--panel);
+        transition: 0.2s;
+      }
+      .creator-card:hover {
+        transform: translateY(-3px);
+        border-color: #647c49;
+      }
+      .cover {
+        height: 68px;
+        border-radius: 12px;
+        background: linear-gradient(120deg, #243b36, #68794b, #1c2d3c);
+        margin-bottom: -27px;
+      }
+      .creator-avatar {
+        width: 68px;
+        height: 68px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 4px solid var(--panel);
+        position: relative;
+      }
+      .upload-box {
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        background: linear-gradient(140deg, #151e29, #10141b);
+        padding: clamp(1.4rem, 4vw, 2.4rem);
+      }
+      .footer {
+        border-top: 1px solid var(--line);
+        padding: 2.5rem 0;
+        color: var(--muted);
+        font-size: 0.85rem;
+      }
+      .footer a:hover {
+        color: var(--lime);
+      }
+      .modal-content {
+        background: #131923;
+        color: var(--text);
+        border: 1px solid var(--line);
+        border-radius: 18px;
+      }
+      .modal-header,
+      .modal-footer {
+        border-color: var(--line);
+      }
+      .btn-close {
+        filter: invert(1);
+      }
+      .detail-photo {
+        width: 100%;
+        max-height: 420px;
+        object-fit: cover;
+        border-radius: 12px;
+      }
+      .nav-tabs {
+        border-color: var(--line);
+      }
+      .nav-tabs .nav-link {
+        border: 0;
+        color: var(--muted) !important;
+      }
+      .nav-tabs .nav-link.active {
+        background: none;
+        color: var(--lime) !important;
+        border-bottom: 2px solid var(--lime);
+      }
+      .dropzone {
+        border: 1.5px dashed #60734d;
+        background: #c2f87908;
+        border-radius: 15px;
+        padding: 1.7rem 1rem;
+        text-align: center;
+        cursor: pointer;
+      }
+      .dropzone.dragover {
+        border-color: var(--lime);
+        background: #c2f87917;
+      }
+      .dropzone i {
+        font-size: 2rem;
+        color: var(--lime);
+      }
+      .preview {
+        max-width: 100%;
+        max-height: 210px;
+        object-fit: contain;
+        border-radius: 10px;
+      }
+      .user-avatar {
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 2px solid var(--lime);
+      }
+      .empty {
+        border: 1px dashed var(--line);
+        border-radius: 15px;
+        padding: 2.5rem;
+        text-align: center;
+        color: var(--muted);
+      }
+      .form-label {
+        font-size: 0.86rem;
+        font-weight: 650;
+        color: #dce2ea;
+      }
+      .dropdown-menu-dark {
+        background: var(--panel2);
+        border: 1px solid var(--line);
+      }
+      .trending-card {
+        position: relative;
+        height: 100%;
+        overflow: hidden;
+        border: 1px solid #5a4930;
+        border-radius: 18px;
+        background: var(--panel);
+        cursor: pointer;
+        transition: 0.22s;
+      }
+      .trending-card:hover {
+        transform: translateY(-5px);
+        border-color: #ff9c43;
+      }
+      .trending-card .art-photo {
+        height: 205px;
+      }
+      .trend-rank {
+        position: absolute;
+        z-index: 2;
+        right: 12px;
+        top: 12px;
+        background: #111820ef;
+        color: #ffd18b;
+        border: 1px solid #ffb45b66;
+        border-radius: 10px;
+        padding: 0.35rem 0.65rem;
+        font-weight: 900;
+      }
+      .trend-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        background: #ff8b241c;
+        color: #ffb45b;
+        border: 1px solid #ff9c4355;
+        border-radius: 50px;
+        padding: 0.3rem 0.65rem;
+        font-size: 0.72rem;
+        font-weight: 800;
+      }
+      .trend-likes {
+        color: #ffb45b;
+        font-size: 0.82rem;
+        font-weight: 750;
+      }
+      @media (max-width: 767px) {
+        .hero {
+          padding-top: 6.3rem;
+        }
+        .hero h1 {
+          font-size: 2.75rem;
+        }
+        .section {
+          padding: 3.1rem 0;
+        }
+        .art-photo {
+          height: 215px;
+        }
+        .search-wrap input {
+          min-width: 0;
+          width: 100%;
+        }
+        .navbar .btn-lime {
+          width: 100%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+      <div class="container">
+        <a class="navbar-brand" href="#beranda"
+          ><span class="brandmark"><i class="bi bi-bezier2"></i></span>KREASIA</a
+        >
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navContent" aria-label="Buka navigasi"><span class="navbar-toggler-icon"></span></button>
+        <div class="collapse navbar-collapse" id="navContent">
+          <ul class="navbar-nav mx-lg-auto my-3 my-lg-0 gap-lg-2">
+            <li class="nav-item"><a class="nav-link" href="#trending">Trending</a></li>
+            <li class="nav-item"><a class="nav-link" href="#galeri">Galeri</a></li>
+            <li class="nav-item"><a class="nav-link" href="#kreator">Kreator</a></li>
+            <li class="nav-item"><a class="nav-link" href="#unggah">Unggah</a></li>
+          </ul>
+          <div class="d-flex flex-column flex-lg-row align-items-stretch gap-2">
+            <div class="search-wrap"><i class="bi bi-search"></i><input id="searchInput" class="form-control" type="search" placeholder="Cari karya atau kreator..." aria-label="Cari" /></div>
+            <div id="authArea"><button class="btn btn-lime text-nowrap" data-bs-toggle="modal" data-bs-target="#authModal">Masuk / Daftar</button></div>
+          </div>
+        </div>
+      </div>
+    </nav>
+    <header class="hero" id="beranda">
+      <div class="container position-relative" style="z-index: 1">
+        <div class="eyebrow mb-3"><i class="bi bi-stars me-2"></i>Ruang temu ide dan imajinasi</div>
+        <h1>Galeri Karya Kreatif <span>Indonesia.</span></h1>
+        <p class="mt-4 mb-4">Temukan inspirasi, apresiasi karya, dan terhubung dengan talenta kreatif dari seluruh penjuru Indonesia. Satu ruang untuk ide-ide luar biasa.</p>
+        <div class="d-flex flex-wrap gap-2 mb-4" id="filters">
+          <button class="filter-btn active" data-filter="Semua">Semua</button><button class="filter-btn" data-filter="Desain Grafis">Desain Grafis</button><button class="filter-btn" data-filter="UI/UX Design">UI/UX Design</button
+          ><button class="filter-btn" data-filter="Ilustrasi">Ilustrasi</button><button class="filter-btn" data-filter="Fotografi">Fotografi</button>
+        </div>
+        <div class="d-flex flex-wrap gap-2 align-items-center">
+          <span class="small muted me-1">Tag populer:</span>
+          <button class="tag" data-tag="Desain Grafis">#Desain Grafis</button>
+          <button class="tag" data-tag="UI/UX Design">#UI/UX Design</button>
+          <button class="tag" data-tag="Ilustrasi">#Ilustrasi</button>
+          <button class="tag" data-tag="Fotografi">#Fotografi</button>
+        </div>
+      </div>
+    </header>
+    <main>
+      <section class="section pt-3 pb-2" id="trending">
+        <div class="container">
+          <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+            <div>
+              <div class="eyebrow mb-2">🔥 Sorotan komunitas</div>
+              <h2 class="section-title mb-1">Karya Trending Minggu Ini</h2>
+              <p class="muted mb-0">Karya yang paling banyak mendapat apresiasi dari komunitas.</p>
+            </div>
+            <span class="trend-badge"><i class="bi bi-fire"></i> Trending minggu ini</span>
+          </div>
+          <div class="row g-3" id="trendingGrid"></div>
+        </div>
+      </section>
+      <section class="section pt-4" id="galeri">
+        <div class="container">
+          <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+            <div>
+              <div class="eyebrow mb-2">Pilihan komunitas</div>
+              <h2 class="section-title mb-1">Jelajahi karya</h2>
+              <p class="muted mb-0">Karya segar dari kreator berbakat Indonesia.</p>
+            </div>
+            <span class="small muted" id="resultCount">12 karya ditampilkan</span>
+          </div>
+          <div class="row g-4" id="galleryGrid"></div>
+          <div id="emptyState" class="empty d-none mt-3"><i class="bi bi-search fs-2 d-block mb-2"></i>Tidak ada karya yang cocok.</div>
+        </div>
+      </section>
+      <section class="section" id="kreator">
+        <div class="container">
+          <div class="eyebrow mb-2">Di balik karya</div>
+          <h2 class="section-title mb-1">Spotlight kreator pilihan</h2>
+          <p class="muted mb-4">Kenali talenta kreatif minggu ini.</p>
+          <div class="row g-3" id="creatorGrid"></div>
+        </div>
+      </section>
+      <section class="section pt-2" id="unggah">
+        <div class="container">
+          <div class="upload-box">
+            <div class="row align-items-center g-4">
+              <div class="col-lg-8">
+                <div class="eyebrow mb-2">Saatnya karyamu bersinar</div>
+                <h2 class="section-title mb-2">Punya karya untuk dibagikan?</h2>
+                <p class="muted mb-0">Publikasikan karya terbaikmu dan temukan komunitas yang menghargai kreativitas.</p>
+              </div>
+              <div class="col-lg-4 text-lg-end">
+                <button class="btn btn-lime btn-lg" data-bs-toggle="modal" data-bs-target="#uploadModal"><i class="bi bi-cloud-arrow-up me-2"></i>Unggah Karya</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="footer">
+      <div class="container">
+        <div class="row g-4 align-items-center">
+          <div class="col-md-5">
+            <a class="navbar-brand" href="#beranda"
+              ><span class="brandmark"><i class="bi bi-bezier2"></i></span>KREASIA</a
+            >
+            <p class="mt-2 mb-0">Ruang apresiasi untuk kreativitas tanpa batas.</p>
+          </div>
+          <div class="col-md-4 d-flex flex-wrap gap-3"><a href="#galeri">Galeri</a><a href="#kreator">Kreator</a><a href="#unggah">Unggah karya</a><a href="#" data-bs-toggle="modal" data-bs-target="#guideModal">Panduan komunitas</a></div>
+          <div class="col-md-3 text-md-end">
+            <div class="fs-5 mb-2 d-flex gap-3 justify-content-md-end">
+              <a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a><a href="#" aria-label="Behance"><i class="bi bi-behance"></i></a><a href="#" aria-label="Dribbble"><i class="bi bi-dribbble"></i></a>
+            </div>
+            <small>© 2026 KREASIA. Untuk kreator Indonesia.</small>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <div class="modal fade" id="detailModal" tabindex="-1">
+      <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title fw-bold">Detail Karya</h5>
+            <button class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+          </div>
+          <div class="modal-body" id="detailContent"></div>
+        </div>
+      </div>
+    </div>
+    <div class="modal fade" id="creatorModal" tabindex="-1">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title fw-bold">Profil Kreator</h5>
+            <button class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+          </div>
+          <div class="modal-body" id="creatorContent"></div>
+        </div>
+      </div>
+    </div>
+    <div class="modal fade" id="uploadModal" tabindex="-1">
+      <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <div>
+              <div class="eyebrow">Bagikan karya</div>
+              <h5 class="modal-title fw-bold">Publikasikan karya baru</h5>
+            </div>
+            <button class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+          </div>
+          <form id="uploadForm">
+            <div class="modal-body p-4">
+              <div class="dropzone mb-3" id="dropzone" tabindex="0" role="button" aria-label="Pilih atau jatuhkan gambar">
+                <input type="file" id="imageFile" accept="image/*" hidden required />
+                <div id="dropPrompt">
+                  <i class="bi bi-cloud-arrow-up d-block mb-2"></i><strong>Tarik gambar ke sini atau klik untuk memilih *</strong>
+                  <div class="small muted mt-1">PNG, JPG, WEBP · Maksimal 10 MB</div>
+                </div>
+                <div id="previewBox" class="d-none">
+                  <img id="imagePreview" class="preview" alt="Preview karya" />
+                  <div class="small muted mt-2">Klik untuk mengganti gambar</div>
+                </div>
+              </div>
+              <div class="row g-3">
+                <div class="col-md-6"><label class="form-label" for="workTitle">Judul karya *</label><input class="form-control" id="workTitle" required maxlength="90" placeholder="Contoh: Identitas Visual Nusantara" /></div>
+                <div class="col-md-6">
+                  <label class="form-label" for="workCategory">Kategori *</label
+                  ><select class="form-select" id="workCategory" required>
+                    <option value="">Pilih kategori</option>
+                    <option>Desain Grafis</option>
+                    <option>UI/UX Design</option>
+                    <option>Ilustrasi</option>
+                    <option>Fotografi</option>
+                  </select>
+                </div>
+                <div class="col-12">
+                  <label class="form-label" for="workDescription">Deskripsi karya</label
+                  ><textarea class="form-control" id="workDescription" rows="3" maxlength="500" placeholder="Ceritakan ide dan proses kreatif di balik karya..."></textarea>
+                </div>
+                <div class="col-12"><label class="form-label" for="workTools">Tools yang digunakan</label><input class="form-control" id="workTools" placeholder="Contoh: Figma, Adobe Illustrator" /></div>
+              </div>
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-soft" data-bs-dismiss="modal">Batal</button><button class="btn btn-lime" type="submit"><i class="bi bi-send me-1"></i>Publikasikan Karya</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+    <div class="modal fade" id="authModal" tabindex="-1">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title fw-bold">Selamat datang di KREASIA</h5>
+            <button class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+          </div>
+          <div class="modal-body p-4">
+            <ul class="nav nav-tabs nav-fill mb-4">
+              <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#loginPane" type="button">Masuk</button></li>
+              <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#registerPane" type="button">Daftar</button></li>
+            </ul>
+            <div class="tab-content">
+        <div class="tab-pane fade show active" id="loginPane">
+          <form id="loginForm">
+            <label class="form-label">Nama / Username</label><input type="text" id="loginName" class="form-control mb-3" placeholder="Masukkan nama kamu" /><label class="form-label">Email</label><input type="email" id="loginEmail" class="form-control mb-3" required placeholder="nama@email.com" /><label class="form-label">Kata sandi</label
+            ><input type="password" class="form-control mb-3" minlength="6" required placeholder="Masukkan kata sandi" /><button class="btn btn-lime w-100">Masuk ke akun</button>
+          </form>
+        </div>
+        <div class="tab-pane fade" id="registerPane">
+                <form id="registerForm">
+                  <label class="form-label">Nama lengkap</label><input id="registerName" class="form-control mb-3" required placeholder="Nama kamu" /><label class="form-label">Email</label
+                  ><input type="email" class="form-control mb-3" required placeholder="nama@email.com" /><label class="form-label">Kata sandi</label
+                  ><input type="password" class="form-control mb-3" minlength="6" required placeholder="Minimal 6 karakter" /><button class="btn btn-lime w-100">Buat akun</button>
+                </form>
+              </div>
+            </div>
+            <p class="small muted text-center mt-3 mb-0">Demo frontend: autentikasi belum terhubung ke server.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="modal fade" id="guideModal" tabindex="-1">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title fw-bold">Panduan Komunitas</h5>
+            <button class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+          </div>
+          <div class="modal-body muted">
+            <p>Jadikan KREASIA ruang aman dan inspiratif untuk semua kreator.</p>
+            <ul>
+              <li>Bagikan karya orisinal atau cantumkan kredit sumber.</li>
+              <li>Berikan apresiasi dan masukan yang membangun.</li>
+              <li>Hormati hak cipta, privasi, dan perbedaan.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="toast-container position-fixed bottom-0 end-0 p-3">
+      <div id="appToast" class="toast text-bg-dark border-secondary" role="status" aria-live="polite" aria-atomic="true">
+        <div class="d-flex">
+          <div class="toast-body" id="toastText"></div>
+          <button class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Tutup"></button>
+        </div>
+      </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      const photos = {
+        nadia: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&h=150&q=85",
+        rizky: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=150&h=150&q=85",
+        alya: "https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=150&h=150&q=85",
+        bima: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=150&h=150&q=85",
+        user: "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=150&h=150&q=85",
+      };
+      const creators = [
+        { id: 1, name: "Nadia Putri", role: "Brand Designer", city: "Bandung", bio: "Menerjemahkan cerita dan budaya lokal menjadi identitas visual yang berkarakter.", avatar: photos.nadia, followersCount: 2400, works: 18, isFollowing: false },
+        { id: 2, name: "Rizky Mahendra", role: "UI/UX Designer", city: "Jakarta", bio: "Merancang pengalaman digital yang sederhana, inklusif, dan mudah digunakan.", avatar: photos.rizky, followersCount: 1900, works: 24, isFollowing: false },
+        { id: 3, name: "Alya Safitri", role: "Illustrator", city: "Yogyakarta", bio: "Menggambar potongan cerita sehari-hari dengan warna hangat dan penuh karakter.", avatar: photos.alya, followersCount: 3100, works: 31, isFollowing: false },
+        { id: 4, name: "Bima Pratama", role: "Photographer", city: "Denpasar", bio: "Mengabadikan suasana, cahaya, dan cerita dari perjalanan.", avatar: photos.bima, followers: "1.6k", followersCount: 1600, works: 15, isFollowing: false },
+      ];
+      function formatFollowers(count) {
+        if (count >= 1000) return (count / 1000).toFixed(1).replace(/\.0$/, '') + 'k';
+        return count.toString();
+      }
+      const works = [
+        {
+          id: 1,
+          title: "Rona — Identitas Visual Lokal",
+          category: "Desain Grafis",
+          creator: 1,
+          likes: 248,
+          views: "2.1k",
+          tools: "Adobe Illustrator, Photoshop",
+          date: "12 November 2025",
+          description: "Eksplorasi identitas visual yang terinspirasi dari ragam warna dan bentuk kerajinan Nusantara.",
+          tags: ["branding", "minimalist"],
+          image: "https://images.unsplash.com/photo-1626785774573-4b799315345d?auto=format&fit=crop&w=1400&q=85",
+        },
+        {
+          id: 2,
+          title: "Nusa — Travel App Experience",
+          category: "UI/UX Design",
+          creator: 2,
+          likes: 192,
+          views: "1.8k",
+          tools: "Figma, FigJam",
+          date: "08 November 2025",
+          description: "Konsep aplikasi perjalanan yang membantu pengguna menemukan destinasi lokal dengan pengalaman ringkas.",
+          tags: ["mobileapp", "minimalist"],
+          image: "https://images.unsplash.com/photo-1551650975-87deedd944c3?auto=format&fit=crop&w=1400&q=85",
+        },
+        {
+          id: 3,
+          title: "Hari yang Cerah",
+          category: "Ilustrasi",
+          creator: 3,
+          likes: 326,
+          views: "3.4k",
+          tools: "Procreate, iPad",
+          date: "06 November 2025",
+          description: "Ilustrasi editorial tentang hal-hal kecil yang membuat hari terasa menyenangkan.",
+          tags: ["illustration"],
+          image: "https://images.unsplash.com/photo-1547891654-e66ed7ebb968?auto=format&fit=crop&w=1400&q=85",
+        },
+        {
+          id: 4,
+          title: "Quiet Architecture",
+          category: "Fotografi",
+          creator: 4,
+          likes: 174,
+          views: "1.2k",
+          tools: "Lightroom, Fujifilm X-T5",
+          date: "03 November 2025",
+          description: "Seri fotografi arsitektur yang menangkap geometri dan ketenangan ruang.",
+          tags: ["photography"],
+          image: "https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&fit=crop&w=1400&q=85",
+        },
+        {
+          id: 5,
+          title: "Kopi Pagi Packaging",
+          category: "Desain Grafis",
+          creator: 1,
+          likes: 211,
+          views: "1.7k",
+          tools: "Adobe Illustrator",
+          date: "29 Oktober 2025",
+          description: "Desain kemasan kopi dengan pendekatan tipografi ekspresif dan palet warna hangat.",
+          tags: ["branding"],
+          image: "https://images.unsplash.com/photo-1531058020387-3be344556be6?auto=format&fit=crop&w=1400&q=85",
+        },
+        {
+          id: 6,
+          title: "Finmate Dashboard",
+          category: "UI/UX Design",
+          creator: 2,
+          likes: 156,
+          views: "980",
+          tools: "Figma, Maze",
+          date: "25 Oktober 2025",
+          description: "Eksplorasi dashboard finansial personal yang menekankan hierarki informasi.",
+          tags: ["mobileapp"],
+          image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1400&q=85",
+        },
+        {
+          id: 7,
+          title: "Ruang Imaji",
+          category: "Ilustrasi",
+          creator: 3,
+          likes: 289,
+          views: "2.6k",
+          tools: "Procreate",
+          date: "21 Oktober 2025",
+          description: "Serangkaian ilustrasi tentang ruang personal dan perjalanan menemukan diri.",
+          tags: ["illustration"],
+          image: "https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?auto=format&fit=crop&w=1400&q=85",
+        },
+        {
+          id: 8,
+          title: "Senja di Ubud",
+          category: "Fotografi",
+          creator: 4,
+          likes: 137,
+          views: "870",
+          tools: "Lightroom, Sony A7C",
+          date: "18 Oktober 2025",
+          description: "Catatan visual perjalanan sore hari dengan fokus pada cahaya alami.",
+          tags: ["photography"],
+          image: "https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=1400&q=85",
+        },
+        {
+          id: 9,
+          title: "Sora — Brand System",
+          category: "Desain Grafis",
+          creator: 1,
+          likes: 203,
+          views: "1.5k",
+          tools: "Illustrator, InDesign",
+          date: "14 Oktober 2025",
+          description: "Sistem identitas merek yang fleksibel untuk produk gaya hidup modern.",
+          tags: ["branding", "minimalist"],
+          image: "https://images.unsplash.com/photo-1503602642458-232111445657?auto=format&fit=crop&w=1400&q=85",
+        },
+        {
+          id: 10,
+          title: "Daily Habit App",
+          category: "UI/UX Design",
+          creator: 2,
+          likes: 165,
+          views: "1.1k",
+          tools: "Figma, ProtoPie",
+          date: "10 Oktober 2025",
+          description: "Konsep aplikasi kebiasaan harian dengan alur sederhana dan visual bersahabat.",
+          tags: ["mobileapp", "minimalist"],
+          image: "https://images.unsplash.com/photo-1559028006-448665bd7c7f?auto=format&fit=crop&w=1400&q=85",
+        },
+        {
+          id: 11,
+          title: "Cerita dari Kebun",
+          category: "Ilustrasi",
+          creator: 3,
+          likes: 242,
+          views: "2.0k",
+          tools: "Procreate, Photoshop",
+          date: "05 Oktober 2025",
+          description: "Ilustrasi penuh detail yang mengangkat kehidupan kecil di sekitar kebun rumah.",
+          tags: ["illustration"],
+          image: "https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=1400&q=85",
+        },
+        {
+          id: 12,
+          title: "Coastal Geometry",
+          category: "Fotografi",
+          creator: 4,
+          likes: 119,
+          views: "760",
+          tools: "Capture One, Sony A7C",
+          date: "01 Oktober 2025",
+          description: "Komposisi garis dan bentuk dari lanskap pesisir Indonesia.",
+          tags: ["photography"],
+          image: "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1400&q=85",
+        },
+      ];
+      let activeCategory = "Semua",
+        searchTerm = "",
+        uploadObjectUrl = "",
+        currentUser = null;
+      const toast = new bootstrap.Toast(document.getElementById("appToast"), { delay: 3200 });
+      function notify(s) {
+        document.getElementById("toastText").textContent = s;
+        toast.show();
+      }
+      function esc(s) {
+        return String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+      }
+      function getCreator(id) {
+        return (
+          creators.find((c) => c.id === id) || {
+            id: 0,
+            name: currentUser?.name || "Kreator Baru",
+            role: "Anggota KREASIA",
+            city: "Indonesia",
+            bio: "Kreator komunitas KREASIA.",
+            avatar: currentUser?.avatar || photos.user,
+            followers: "0",
+            works: 1,
+          }
+        );
+      }
+      function renderAuth() {
+        const el = document.getElementById("authArea");
+        if (!currentUser) {
+          el.innerHTML = '<button class="btn btn-lime text-nowrap" data-bs-toggle="modal" data-bs-target="#authModal">Masuk / Daftar</button>';
+          return;
+        }
+        el.innerHTML = `<div class="d-flex gap-2 align-items-center"><button class="btn btn-lime text-nowrap" data-bs-toggle="modal" data-bs-target="#uploadModal"><i class="bi bi-plus-lg me-1"></i>Unggah Karya</button><div class="dropdown"><button class="btn btn-soft dropdown-toggle d-flex align-items-center gap-2" data-bs-toggle="dropdown"><img class="user-avatar" src="${currentUser.avatar}" alt="Avatar pengguna"><span class="d-none d-lg-inline">${esc(currentUser.name)}</span></button><ul class="dropdown-menu dropdown-menu-end dropdown-menu-dark"><li><span class="dropdown-item-text small muted">${esc(currentUser.email)}</span></li><li><hr class="dropdown-divider"></li><li><button class="dropdown-item" id="logoutBtn">Keluar</button></li></ul></div></div>`;
+      }
+      function renderTrending() {
+        const top = [...works].sort((a, b) => b.likes - a.likes).slice(0, 3);
+        document.getElementById("trendingGrid").innerHTML = top
+          .map((w, i) => {
+            const c = getCreator(w.creator);
+            return `<div class="col-12 col-md-6 col-lg-4"><article class="trending-card" data-work="${w.id}" tabindex="0" role="button" aria-label="Buka detail ${esc(w.title)}"><span class="trend-rank">#${i + 1}</span><div class="art-photo"><img src="${w.image}" alt="${esc(w.title)}" loading="lazy"><span class="category-chip">${esc(w.category)}</span></div><div class="art-body"><div class="trend-badge mb-2"><i class="bi bi-fire"></i> Trending</div><h3 class="art-title mb-2">${esc(w.title)}</h3><div class="d-flex justify-content-between align-items-center gap-2"><span class="small muted">${esc(c.name)}</span><span class="trend-likes"><i class="bi bi-heart-fill me-1"></i>${w.likes.toLocaleString("id-ID")} apresiasi</span></div></div></article></div>`;
+          })
+          .join("");
+      }
+      function renderGallery() {
+        const shown = works.filter((w) => {
+          const c = getCreator(w.creator),
+            hay = [w.title, w.category, c.name, ...(w.tags || [])].join(" ").toLowerCase();
+          return (activeCategory === "Semua" || w.category === activeCategory) && hay.includes(searchTerm.toLowerCase());
+        });
+        document.getElementById("resultCount").textContent = `${shown.length} karya ditampilkan`;
+        document.getElementById("emptyState").classList.toggle("d-none", shown.length > 0);
+        document.getElementById("galleryGrid").innerHTML = shown
+          .map((w) => {
+            const c = getCreator(w.creator);
+            return `<div class="col-12 col-md-6 col-lg-4"><article class="art-card" data-work="${w.id}" tabindex="0" role="button" aria-label="Detail ${esc(w.title)}"><div class="art-photo"><img src="${w.image}" alt="${esc(w.title)}" loading="lazy"><span class="category-chip">${esc(w.category)}</span></div><div class="art-body"><h3 class="art-title mb-3">${esc(w.title)}</h3><div class="d-flex align-items-center justify-content-between gap-2"><button class="creator-link" data-creator="${w.creator}"><img class="avatar" src="${c.avatar}" alt="Foto ${esc(c.name)}"><span><span class="creator-name d-block">${esc(c.name)}</span><span class="creator-role">${esc(c.role)}</span></span></button><div class="meta"><button class="icon-btn" data-like="${w.id}" aria-label="Sukai"><i class="bi bi-heart"></i></button><span>${w.likes}</span><button class="icon-btn" data-bookmark="${w.id}" aria-label="Simpan"><i class="bi bi-bookmark"></i></button><span><i class="bi bi-eye me-1"></i>${w.views}</span></div></div></div></article></div>`;
+          })
+          .join("");
+      }
+      function renderCreators() {
+        document.getElementById("creatorGrid").innerHTML = creators
+          .filter((c) => c.id !== 0)
+          .map(
+            (c) =>
+              `<div class="col-12 col-sm-6 col-lg-3"><article class="creator-card"><div class="cover"></div><div class="d-flex justify-content-between align-items-end mb-3"><img class="creator-avatar" src="${c.avatar}" alt="Foto ${esc(c.name)}"><span class="badge rounded-pill text-bg-success bg-opacity-25 text-success"><i class="bi bi-patch-check-fill me-1"></i>Pilihan</span></div><h3 class="h6 fw-bold mb-1">${esc(c.name)}</h3><div class="small mb-2" style="color:var(--lime)">${esc(c.role)}</div><p class="small muted" style="min-height:48px">${esc(c.bio)}</p><div class="d-flex justify-content-between align-items-center"><span class="small muted">${c.works} karya · ${formatFollowers(c.followersCount)} pengikut</span><button class="btn ${c.isFollowing ? 'btn-soft' : 'btn-lime'} btn-sm" data-creator="${c.id}">Profil</button></div></article></div>`,
+          )
+          .join("");
+      }
+      function showDetail(id) {
+        const w = works.find((x) => x.id === id);
+        if (!w) return;
+        const c = getCreator(w.creator);
+        document.getElementById("detailContent").innerHTML =
+          `<img class="detail-photo mb-4" src="${w.image}" alt="${esc(w.title)}"><div class="eyebrow">${esc(w.category)}</div><h3 class="h4 fw-bold mt-2">${esc(w.title)}</h3><p class="muted">${esc(w.description || "Karya kreatif komunitas KREASIA.")}</p><div class="row g-3 my-3"><div class="col-sm-6"><div class="small muted">Tools</div><strong>${esc(w.tools || "Tidak dicantumkan")}</strong></div><div class="col-sm-6"><div class="small muted">Dipublikasikan</div><strong>${esc(w.date || "Baru saja")}</strong></div></div><div class="d-flex flex-wrap justify-content-between align-items-center border-top pt-3" style="border-color:var(--line)!important"><button class="creator-link" data-creator="${w.creator}"><img class="avatar" src="${c.avatar}" alt=""><span><span class="creator-name d-block">${esc(c.name)}</span><span class="creator-role">${esc(c.role)}</span></span></button><a class="btn btn-lime" href="mailto:halo@kreasia.id?subject=${encodeURIComponent("Kolaborasi: " + w.title)}"><i class="bi bi-envelope me-1"></i>Hubungi Desainer</a></div>`;
+        bootstrap.Modal.getOrCreateInstance(document.getElementById("detailModal")).show();
+      }
+      function showCreator(id) {
+        const c = getCreator(id),
+          list = works.filter((w) => w.creator === id);
+        document.getElementById("creatorContent").innerHTML =
+          `<div class="text-center"><img class="rounded-circle mb-3" style="width:84px;height:84px;object-fit:cover" src="${c.avatar}" alt="Foto ${esc(c.name)}"><h4 class="h5 fw-bold mb-1">${esc(c.name)}</h4><div style="color:var(--lime)">${esc(c.role)}</div><div class="small muted mt-1"><i class="bi bi-geo-alt me-1"></i>${esc(c.city)}, Indonesia</div><p class="muted mt-3">${esc(c.bio)}</p><div class="d-flex justify-content-center gap-4 my-3"><div><strong>${c.works}</strong><div class="small muted">Karya</div></div><div><strong id="modalFollowerCount">${formatFollowers(c.followersCount)}</strong><div class="small muted">Pengikut</div></div></div><button class="btn ${c.isFollowing ? 'btn-soft' : 'btn-lime'}" id="followCreatorBtn" data-creator-id="${c.id}"><i class="bi ${c.isFollowing ? 'bi-person-check-fill' : 'bi-person-plus'} me-1"></i>${c.isFollowing ? 'Mengikuti' : 'Ikuti kreator'}</button></div><hr style="border-color:var(--line)"><div class="small fw-bold mb-2">Karya di galeri</div><div class="row g-2">${list
+            .slice(0, 3)
+            .map((w) => `<div class="col-4"><img src="${w.image}" alt="${esc(w.title)}" class="w-100 rounded" style="height:85px;object-fit:cover"></div>`)
+            .join("")}</div>`;
+        bootstrap.Modal.getOrCreateInstance(document.getElementById("creatorModal")).show();
+      }
+      document.getElementById("filters").addEventListener("click", (e) => {
+        const b = e.target.closest("[data-filter]");
+        if (!b) return;
+        activeCategory = b.dataset.filter;
+        document.querySelectorAll(".filter-btn").forEach((x) => x.classList.toggle("active", x === b));
+        renderGallery();
+      });
+      document.getElementById("searchInput").addEventListener("input", (e) => {
+        searchTerm = e.target.value.trim();
+        renderGallery();
+      });
+      document.querySelectorAll("[data-tag]").forEach((b) =>
+        b.addEventListener("click", () => {
+          activeCategory = b.dataset.tag;
+          searchTerm = "";
+          document.getElementById("searchInput").value = "";
+          document.querySelectorAll(".filter-btn").forEach((btn) => {
+            btn.classList.toggle("active", btn.dataset.filter === activeCategory);
+          });
+          renderGallery();
+          document.getElementById("galeri").scrollIntoView({ behavior: "smooth" });
+        }),
+      );
+      document.addEventListener("click", (e) => {
+        const c = e.target.closest("[data-creator]");
+        if (c) {
+          e.stopPropagation();
+          showCreator(Number(c.dataset.creator));
+          return;
+        }
+        const followBtn = e.target.closest("#followCreatorBtn");
+        if (followBtn) {
+          const cid = Number(followBtn.dataset.creatorId);
+          const creatorObj = creators.find((cr) => cr.id === cid);
+          if (creatorObj) {
+            creatorObj.isFollowing = !creatorObj.isFollowing;
+            creatorObj.followersCount += creatorObj.isFollowing ? 1 : -1;
+            followBtn.className = `btn ${creatorObj.isFollowing ? 'btn-soft' : 'btn-lime'}`;
+            followBtn.innerHTML = `<i class="bi ${creatorObj.isFollowing ? 'bi-person-check-fill' : 'bi-person-plus'} me-1"></i>${creatorObj.isFollowing ? 'Mengikuti' : 'Ikuti kreator'}`;
+            document.getElementById("modalFollowerCount").textContent = formatFollowers(creatorObj.followersCount);
+            renderCreators();
+            notify(creatorObj.isFollowing ? `Kamu sekarang mengikuti ${creatorObj.name}!` : `Kamu berhenti mengikuti ${creatorObj.name}.`);
+          }
+          return;
+        }
+        const l = e.target.closest("[data-like]");
+        if (l) {
+          e.stopPropagation();
+          l.classList.toggle("active");
+          l.innerHTML = l.classList.contains("active") ? '<i class="bi bi-heart-fill"></i>' : '<i class="bi bi-heart"></i>';
+          notify("Terima kasih sudah mengapresiasi karya!");
+          return;
+        }
+        const b = e.target.closest("[data-bookmark]");
+        if (b) {
+          e.stopPropagation();
+          b.classList.toggle("active");
+          b.innerHTML = b.classList.contains("active") ? '<i class="bi bi-bookmark-fill"></i>' : '<i class="bi bi-bookmark"></i>';
+          notify(b.classList.contains("active") ? "Karya disimpan." : "Karya dihapus dari simpanan.");
+          return;
+        }
+        const card = e.target.closest("[data-work]");
+        if (card) showDetail(Number(card.dataset.work));
+        if (e.target.closest("#logoutBtn")) {
+          currentUser = null;
+          renderAuth();
+          notify("Kamu telah keluar dari akun demo.");
+        }
+      });
+      document.addEventListener("keydown", (e) => {
+        if ((e.key === "Enter" || e.key === " ") && e.target.matches("[data-work]")) {
+          e.preventDefault();
+          showDetail(Number(e.target.dataset.work));
+        }
+      });
+      function finishAuth(name, email, message) {
+        currentUser = { name, email, avatar: photos.user };
+        renderAuth();
+        bootstrap.Modal.getOrCreateInstance(document.getElementById("authModal")).hide();
+        notify(message);
+      }
+      document.getElementById("loginForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        if (!e.currentTarget.reportValidity()) return;
+        const email = document.getElementById("loginEmail").value;
+        const inputName = document.getElementById("loginName").value.trim();
+        const displayName = inputName || email.split("@")[0] || "Pengguna";
+        finishAuth(displayName, email, `Berhasil masuk! Selamat datang kembali, ${displayName}.`);
+        e.currentTarget.reset();
+      });
+      document.getElementById("registerForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        if (!e.currentTarget.reportValidity()) return;
+        const name = document.getElementById("registerName").value.trim(),
+          email = e.currentTarget.querySelector("input[type=email]").value;
+        finishAuth(name, email, `Pendaftaran berhasil! Selamat bergabung di KREASIA, ${name}.`);
+        e.currentTarget.reset();
+      });
+      document.getElementById("registerForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        if (!e.currentTarget.reportValidity()) return;
+        const name = document.getElementById("registerName").value.trim(),
+          email = e.currentTarget.querySelector("input[type=email]").value;
+        finishAuth(name, email, "Pendaftaran berhasil! Selamat bergabung di KREASIA.");
+        e.currentTarget.reset();
+      });
+      const dropzone = document.getElementById("dropzone"),
+        fileInput = document.getElementById("imageFile");
+      dropzone.addEventListener("click", () => fileInput.click());
+      dropzone.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          fileInput.click();
+        }
+      });
+      ["dragenter", "dragover"].forEach((ev) =>
+        dropzone.addEventListener(ev, (e) => {
+          e.preventDefault();
+          dropzone.classList.add("dragover");
+        }),
+      );
+      ["dragleave", "drop"].forEach((ev) =>
+        dropzone.addEventListener(ev, (e) => {
+          e.preventDefault();
+          dropzone.classList.remove("dragover");
+        }),
+      );
+      dropzone.addEventListener("drop", (e) => {
+        if (e.dataTransfer.files[0]) loadFile(e.dataTransfer.files[0]);
+      });
+      fileInput.addEventListener("change", (e) => {
+        if (e.target.files[0]) loadFile(e.target.files[0]);
+      });
+      function loadFile(file) {
+        if (!file.type.startsWith("image/")) {
+          notify("Pilih file gambar yang valid.");
+          return;
+        }
+        if (file.size > 10 * 1024 * 1024) {
+          notify("Ukuran file maksimal 10 MB.");
+          return;
+        }
+        if (uploadObjectUrl) URL.revokeObjectURL(uploadObjectUrl);
+        uploadObjectUrl = URL.createObjectURL(file);
+        document.getElementById("imagePreview").src = uploadObjectUrl;
+        document.getElementById("dropPrompt").classList.add("d-none");
+        document.getElementById("previewBox").classList.remove("d-none");
+      }
+      document.getElementById("uploadForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const form = e.currentTarget;
+        if (!form.reportValidity()) return;
+        const title = document.getElementById("workTitle").value.trim(),
+          category = document.getElementById("workCategory").value;
+        if (!uploadObjectUrl) {
+          notify("Pilih file gambar untuk diunggah.");
+          return;
+        }
+        const image = uploadObjectUrl;
+        publish();
+        function publish() {
+          if (!creators.some((c) => c.id === 0))
+            creators.push({ id: 0, name: currentUser?.name || "Kreator Baru", role: "Anggota KREASIA", city: "Indonesia", bio: "Kreator komunitas KREASIA.", avatar: currentUser?.avatar || photos.user, followers: "0", works: 1 });
+          works.unshift({
+            id: Date.now(),
+            title,
+            category,
+            creator: 0,
+            likes: 0,
+            views: "0",
+            tools: document.getElementById("workTools").value.trim() || "Tidak dicantumkan",
+            date: "Baru saja",
+            description: document.getElementById("workDescription").value.trim(),
+            tags: [],
+            image,
+          });
+          activeCategory = "Semua";
+          searchTerm = "";
+          document.getElementById("searchInput").value = "";
+          document.querySelectorAll(".filter-btn").forEach((b) => b.classList.toggle("active", b.dataset.filter === "Semua"));
+          renderTrending();
+          renderGallery();
+          bootstrap.Modal.getOrCreateInstance(document.getElementById("uploadModal")).hide();
+          form.reset();
+          fileInput.value = "";
+          document.getElementById("previewBox").classList.add("d-none");
+          document.getElementById("dropPrompt").classList.remove("d-none");
+          document.getElementById("imagePreview").removeAttribute("src");
+          if (uploadObjectUrl) {
+            uploadObjectUrl = "";
+          }
+          document.getElementById("galeri").scrollIntoView({ behavior: "smooth" });
+          notify("Karya berhasil dipublikasikan!");
+        }
+      });
+      document.getElementById("uploadModal").addEventListener("hidden.bs.modal", () => {
+        if (uploadObjectUrl) {
+          URL.revokeObjectURL(uploadObjectUrl);
+          uploadObjectUrl = "";
+        }
+        fileInput.value = "";
+        document.getElementById("imagePreview").removeAttribute("src");
+        document.getElementById("previewBox").classList.add("d-none");
+        document.getElementById("dropPrompt").classList.remove("d-none");
+      });
+      document.querySelectorAll("#navContent .nav-link").forEach((a) =>
+        a.addEventListener("click", () => {
+          const el = document.getElementById("navContent");
+          if (el.classList.contains("show")) bootstrap.Collapse.getOrCreateInstance(el).hide();
+        }),
+      );
+      document.addEventListener(
+        "error",
+        (e) => {
+          const img = e.target;
+          if (!(img instanceof HTMLImageElement) || img.dataset.fallback) return;
+          img.dataset.fallback = "1";
+          img.src = photos.user;
+        },
+        true,
+      );
+      renderTrending();
+      renderGallery();
+      renderCreators();
+      renderAuth();
+    </script>
+  </body>
+</html>
