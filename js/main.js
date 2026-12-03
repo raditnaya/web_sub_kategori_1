@@ -11,7 +11,7 @@ const defaultWorks = [
     tools: "Adobe Illustrator, Photoshop",
     date: "12 November 2025",
     description: "Eksplorasi identitas visual yang terinspirasi dari ragam warna dan bentuk kerajinan Nusantara.",
-    image: "https://images.unsplash.com/photo-1626785774573-4b799315345d?auto=format&fit=crop&w=1400&q=85",
+    image: "https://images.unsplash.com/photo-1626785774573-4b799315345d?auto=format&fit=crop&w=1400&q=85"
   },
   {
     id: 2,
@@ -25,7 +25,7 @@ const defaultWorks = [
     tools: "Figma, FigJam",
     date: "08 November 2025",
     description: "Konsep aplikasi perjalanan yang membantu pengguna menemukan destinasi lokal dengan pengalaman ringkas.",
-    image: "https://images.unsplash.com/photo-1551650975-87deedd944c3?auto=format&fit=crop&w=1400&q=85",
+    image: "https://images.unsplash.com/photo-1551650975-87deedd944c3?auto=format&fit=crop&w=1400&q=85"
   },
   {
     id: 3,
@@ -39,9 +39,22 @@ const defaultWorks = [
     tools: "Procreate, iPad",
     date: "06 November 2025",
     description: "Ilustrasi editorial tentang hal-hal kecil yang membuat hari terasa menyenangkan.",
-    image: "https://images.unsplash.com/photo-1547891654-e66ed7ebb968?auto=format&fit=crop&w=1400&q=85",
-  },
+    image: "https://images.unsplash.com/photo-1547891654-e66ed7ebb968?auto=format&fit=crop&w=1400&q=85"
+  }
 ];
+
+// --- NOTIFIKASI TOAST ATAS TENGAH ---
+function showNotification(message) {
+  const toast = document.createElement("div");
+  toast.className = "custom-toast";
+  toast.innerHTML = `<i class="bi bi-check-circle-fill me-2"></i> ${message}`;
+  document.body.appendChild(toast);
+
+  setTimeout(() => {
+    toast.classList.add("hide");
+    setTimeout(() => toast.remove(), 400);
+  }, 2500);
+}
 
 function getWorks() {
   const localData = localStorage.getItem("kreasia_works");
@@ -96,13 +109,12 @@ function initGalleryPage() {
   function render() {
     const filtered = works.filter((w) => {
       const matchCategory = activeCategory === "Semua" || w.category === activeCategory;
-      const matchSearch = w.title.toLowerCase().includes(searchTerm.toLowerCase()) || w.creator.toLowerCase().includes(searchTerm.toLowerCase());
+      const matchSearch = w.title.toLowerCase().includes(searchTerm.toLowerCase()) || 
+                          w.creator.toLowerCase().includes(searchTerm.toLowerCase());
       return matchCategory && matchSearch;
     });
 
-    galleryGrid.innerHTML = filtered
-      .map(
-        (w) => `
+    galleryGrid.innerHTML = filtered.map((w) => `
       <div class="col-12 col-md-6 col-lg-4">
         <a href="detail.html?id=${w.id}" class="art-card">
           <div class="art-photo">
@@ -118,9 +130,7 @@ function initGalleryPage() {
           </div>
         </a>
       </div>
-    `,
-      )
-      .join("");
+    `).join("");
   }
 
   filterBtns.forEach((btn) => {
@@ -162,7 +172,7 @@ function initDetailPage() {
         <h5 class="fw-bold mb-3">Informasi Karya</h5>
         <div class="mb-3">
           <div class="small muted">Desainer / Kreator</div>
-          <strong>${work.creator}</strong> (${work.creatorRole || "Kreator"})
+          <strong>${work.creator}</strong> (${work.creatorRole || 'Kreator'})
         </div>
         <div class="mb-3">
           <div class="small muted">Tools Digunakan</div>
@@ -181,6 +191,34 @@ function initDetailPage() {
   `;
 }
 
+// --- LOGIKA TOMBOL IKUTI KREATOR & PERHITUNGAN PENGIKUT ---
+function initCreatorPage() {
+  const followBtns = document.querySelectorAll(".btn-follow");
+  followBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const card = btn.closest(".creator-card");
+      const followerEl = card.querySelector(".follower-count");
+      let baseCount = parseInt(followerEl.dataset.base || "2400");
+      const isFollowing = btn.classList.contains("following");
+
+      if (isFollowing) {
+        btn.classList.remove("following", "btn-soft");
+        btn.classList.add("btn-lime");
+        btn.innerHTML = "Ikuti";
+        followerEl.innerText = `${(baseCount / 1000).toFixed(1)}k pengikut`;
+        showNotification("Batal mengikuti kreator");
+      } else {
+        btn.classList.add("following", "btn-soft");
+        btn.classList.remove("btn-lime");
+        btn.innerHTML = '<i class="bi bi-check2 me-1"></i>Mengikuti';
+        followerEl.innerText = `${(baseCount + 1).toLocaleString("id-ID")} pengikut`;
+        showNotification("Berhasil mengikuti kreator!");
+      }
+    });
+  });
+}
+
+// --- LOGIKA UNGGAH KARYA DENGAN BASE64 PERMANEN ---
 function initUploadPage() {
   const uploadForm = document.getElementById("uploadForm");
   const dropzone = document.getElementById("dropzone");
@@ -194,8 +232,12 @@ function initUploadPage() {
   fileInput?.addEventListener("change", (e) => {
     const file = e.target.files[0];
     if (file) {
-      uploadedImageUrl = URL.createObjectURL(file);
-      dropzone.innerHTML = `<img src="${uploadedImageUrl}" class="preview" alt="Preview"><p class="small muted mt-2 mb-0">Klik untuk mengganti gambar</p>`;
+      const reader = new FileReader();
+      reader.onload = function (event) {
+        uploadedImageUrl = event.target.result; // Mengubah gambar ke Base64 agar tersimpan permanen
+        dropzone.innerHTML = `<img src="${uploadedImageUrl}" class="preview" alt="Preview"><p class="small muted mt-2 mb-0">Klik untuk mengganti gambar</p>`;
+      };
+      reader.readAsDataURL(file);
     }
   });
 
@@ -208,7 +250,7 @@ function initUploadPage() {
     const tools = document.getElementById("workTools").value;
 
     if (!uploadedImageUrl) {
-      alert("Silakan pilih gambar terlebih dahulu!");
+      showNotification("Silakan pilih gambar terlebih dahulu!");
       return;
     }
 
@@ -222,15 +264,17 @@ function initUploadPage() {
       creator: user ? user.name : "Kreator Baru",
       creatorRole: "Anggota Komunitas",
       likes: 0,
-      image: uploadedImageUrl,
+      image: uploadedImageUrl
     };
 
     const currentWorks = getWorks();
     currentWorks.unshift(newWork);
     localStorage.setItem("kreasia_works", JSON.stringify(currentWorks));
 
-    alert("Karya berhasil dipublikasikan!");
-    window.location.href = "galeri.html";
+    showNotification("Karya berhasil dipublikasikan!");
+    setTimeout(() => {
+      window.location.href = "galeri.html";
+    }, 1500);
   });
 }
 
@@ -245,8 +289,10 @@ function initAuthPage() {
     const name = nameInput.trim() || emailInput.split("@")[0];
     localStorage.setItem("kreasia_user", JSON.stringify({ name, email: emailInput }));
 
-    alert(`Selamat datang kembali, ${name}!`);
-    window.location.href = "index.html";
+    showNotification(`Selamat datang kembali, ${name}!`);
+    setTimeout(() => {
+      window.location.href = "index.html";
+    }, 1200);
   });
 }
 
@@ -254,6 +300,7 @@ document.addEventListener("DOMContentLoaded", () => {
   updateNavbarAuth();
   initGalleryPage();
   initDetailPage();
+  initCreatorPage();
   initUploadPage();
   initAuthPage();
 });

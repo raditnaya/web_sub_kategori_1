@@ -9,12 +9,12 @@
 ```text
 kreasia-multipage/
 ├── css/
-│   └── style.css        # File CSS utama (Tema dark-mode, variabel, & layout)
+│   └── style.css        # Variabel CSS, styling dark-mode, & komponen Toast UI
 ├── js/
-│   └── main.js          # State management (localStorage, dynamic routing, & auth)
+│   └── main.js          # State management (localStorage Base64, dynamic routing, & follow stats)
 ├── index.html           # 1. Halaman Beranda (Hero & Trending)
 ├── galeri.html          # 2. Halaman Jelajahi Galeri & Filter
 ├── detail.html          # 3. Halaman Detail Karya Dinamis
-├── kreator.html         # 4. Halaman Spotlight Kreator
-├── unggah.html          # 5. Halaman Form Unggah Karya
+├── kreator.html         # 4. Halaman Spotlight Kreator & Interaksi Pengikut
+├── unggah.html          # 5. Halaman Form Unggah Karya (Base64 Reader)
 └── masuk.html           # 6. Halaman Autentikasi (Login)
